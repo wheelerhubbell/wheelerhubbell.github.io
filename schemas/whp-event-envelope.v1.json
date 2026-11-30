@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wheelerhubbellpublishing.com/schemas/whp-event-envelope.v1.json",
+  "title": "WHP Unified Common Event Envelope (v1.0)",
+  "description": "Unified System Integration Specification Section 5.2 Common Event Envelope & Section 5.3 Event Categories",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "subject_object_id",
+    "initiating_actor",
+    "capacity",
+    "authority_reference",
+    "operation",
+    "source_state",
+    "resulting_state",
+    "evidence",
+    "timestamp",
+    "verification_status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "enum": [
+        "TRANSLATION_EVENT",
+        "EVALUATION_EVENT",
+        "AUTHORIZATION_EVENT",
+        "EXECUTION_EVENT",
+        "RECEPTION_EVENT",
+        "RECONCILIATION_EVENT",
+        "STATE_TRANSITION_EVENT"
+      ]
+    },
+    "subject_object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "initiating_actor": {
+      "enum": [
+        "JUSTIN_NATURAL_PERSON",
+        "WHEELER_HUBBELL_PUBLISHING_INC"
+      ]
+    },
+    "capacity": {
+      "enum": [
+        "INDIVIDUAL_CREDITOR",
+        "INDIVIDUAL_LICENSOR",
+        "PRESIDENT_OF_WHP",
+        "SOLE_DIRECTOR_OF_WHP",
+        "NATURAL_PERSON_HOLDER",
+        "CORPORATE_ADMINISTRATOR"
+      ]
+    },
+    "authority_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resulting_state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "evidence_mode",
+        "digest_sha256"
+      ],
+      "properties": {
+        "evidence_mode": {
+          "enum": [
+            "LIVE_EXTERNAL",
+            "SIMULATED_FIXTURE",
+            "CRYPTO_VERIFIED"
+          ]
+        },
+        "digest_sha256": {
+          "type": "string"
+        },
+        "external_tx_ref": {
+          "type": "string"
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verification_status": {
+      "enum": [
+        "ESTABLISHED",
+        "NOT_ESTABLISHED",
+        "PENDING_VERIFICATION",
+        "VOIDED"
+      ]
+    }
+  }
+}
