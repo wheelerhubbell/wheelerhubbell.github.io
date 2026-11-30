@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wheelerhubbellpublishing.com/schemas/whp-unified-integration-v1.json",
+  "title": "WHP Unified System Integration Contract (v1.0)",
+  "description": "Unified System Integration Specification Architecture & Interfaces",
+  "version": "1.0",
+  "governing_date": "2026-11-30",
+  "governing_principles": [
+    "2.1 Continuity without collapse",
+    "2.2 Representation does not change the underlying object",
+    "2.3 Translation preserves",
+    "2.4 Transition changes",
+    "2.5 Reception records",
+    "2.6 No conclusion exceeds its evidence"
+  ],
+  "canonical_actors": {
+    "JUSTIN_NATURAL_PERSON": {
+      "class": "NATURAL_PERSON",
+      "display_name": "Justin Wheeler Hubbell Bowen (Individually)",
+      "allowed_capacities": [
+        "INDIVIDUAL_CREDITOR",
+        "INDIVIDUAL_LICENSOR",
+        "NATURAL_PERSON_HOLDER"
+      ]
+    },
+    "WHEELER_HUBBELL_PUBLISHING_INC": {
+      "class": "CORPORATION",
+      "display_name": "Wheeler Hubbell Publishing, Inc. (NY Corp, DOS 8015593)",
+      "allowed_capacities": [
+        "PRESIDENT_OF_WHP",
+        "SOLE_DIRECTOR_OF_WHP",
+        "CORPORATE_ADMINISTRATOR"
+      ]
+    }
+  },
+  "execution_sequence": [
+    "1. Receive",
+    "2. Identify",
+    "3. Translate",
+    "4. Evaluate",
+    "5. Authorize",
+    "6. Route",
+    "7. Execute",
+    "8. Verify",
+    "9. Record reception",
+    "10. Reconcile"
+  ],
+  "canonical_repositories": [
+    "wheelerhubbell/decision-integrity",
+    "wheelerhubbell/standing-guard-service",
+    "wheelerhubbell/standing-gate",
+    "wheelerhubbell/whp-sentinel-template",
+    "wheelerhubbell/wheelerhubbell.github.io"
+  ]
+}
