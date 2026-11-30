@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wheelerhubbellpublishing.com/schemas/whp-object-envelope.v1.json",
+  "title": "WHP Unified Common Object Envelope (v1.0)",
+  "description": "Unified System Integration Specification Section 5.1 Common Object Envelope",
+  "type": "object",
+  "required": [
+    "object_id",
+    "object_type",
+    "source_authority",
+    "origin",
+    "owner_or_custodian",
+    "actor",
+    "capacity",
+    "principal",
+    "version",
+    "state",
+    "provenance",
+    "applicable_constraints",
+    "evidence_references"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "object_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner_or_custodian": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor": {
+      "enum": [
+        "JUSTIN_NATURAL_PERSON",
+        "WHEELER_HUBBELL_PUBLISHING_INC"
+      ]
+    },
+    "capacity": {
+      "enum": [
+        "INDIVIDUAL_CREDITOR",
+        "INDIVIDUAL_LICENSOR",
+        "PRESIDENT_OF_WHP",
+        "SOLE_DIRECTOR_OF_WHP",
+        "NATURAL_PERSON_HOLDER",
+        "CORPORATE_ADMINISTRATOR"
+      ]
+    },
+    "principal": {
+      "enum": [
+        "JUSTIN_NATURAL_PERSON",
+        "WHEELER_HUBBELL_PUBLISHING_INC"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v?[0-9]+(\\.[0-9]+)*.*$"
+    },
+    "state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "created_at",
+        "author_actor",
+        "source_ref"
+      ],
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "author_actor": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      }
+    },
+    "applicable_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
